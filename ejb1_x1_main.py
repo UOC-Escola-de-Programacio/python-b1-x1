@@ -50,29 +50,66 @@ from util_package.text_manager import TEXT, is_newline, is_space, remove_punctua
 
 def find_largest_word(text):
     # Write here your code
-    pass                
+    largest_word = ""
+    current_word = ""       
+    for char in text + "\n":
+        if is_space(char) or is_newline(char):
+            cleaned_word = remove_punctuation_marks(current_word) # Eliminar signos de puntuación de la palabra actual.
+            if len(cleaned_word) > len(largest_word):
+                largest_word = cleaned_word
+            current_word = ""
+        else:
+            current_word += char      
+    return largest_word
 
 def is_palindrome_word(word):
     # Write here your code
-    pass
-    
+    word = remove_punctuation_marks(word).lower() # Eliminar signos de puntuación y pasar a minúsculas.
+    if len(word) <= 1: # Caso base: 0 a 1 caracteres es un palíndromo.
+        return True
+    if word[0] != word[-1]: # Si el primer y último carácter son diferentes, no es un palíndromo.
+        return False
+    return is_palindrome_word(word[1:-1]) # Llamada recursiva con la palabra sin el primer y último carácter. 
 
 
 def count_palindrome_words(text):
     # Write here your code
-    pass
-
+    count = 0
+    current_word = ""
+    for char in text + "\n":
+        if is_space(char) or is_newline(char):
+            cleaned_word = remove_punctuation_marks(current_word) # Eliminar signos de puntuación de la palabra actual.
+            if cleaned_word != "" and is_palindrome_word(cleaned_word): # Si la palabra no está vacía y es un palíndromo, incrementar el contador.
+                count += 1
+            current_word = ""
+        else:
+            current_word += char
+    return count
 
 def find_size_largest_sentence(text, filter):
     # Write here your code
-    pass
+    current_sentence = ""
+    largest_sentence_length = -1
 
+    for char in text + "\n":
+        if is_newline(char):
+            if filter in current_sentence:
+                sentence_length = len(current_sentence)
+                if sentence_length > largest_sentence_length:
+                    largest_sentence_length = sentence_length
+            current_sentence = ""
+        else:
+            current_sentence += char
+    if largest_sentence_length == -1: # Ninguna oración contiene el filtro.
+        raise ValueError("No hay ninguna oración que contenga el filtro: " + str(filter))
+
+    return largest_sentence_length
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
-#print("La palabra mas larga es:", find_largest_word(TEXT))
-#print("'aa' es un palíndromo su resultado es:", is_palindrome_word("aa"))
-#print("'abx' no un palíndromo su resultado es:", is_palindrome_word("abx"))
-#print("'a' es un palíndromo su resultado es:", is_palindrome_word("a"))
-#print("'Ababa' es palíndromo su resultado es:", is_palindrome_word("Ababa"))
-#print("El número de palabras identificadas como palíndromos es:", count_palindrome_words(TEXT))
-#print("El tamaño de la oración más larga con el filtro='a', es :", find_size_largest_sentence(TEXT, "melon"))
+print("La palabra mas larga es:", find_largest_word(TEXT))
+print("'aa' es un palíndromo su resultado es:", is_palindrome_word("aa"))
+print("'abx' no un palíndromo su resultado es:", is_palindrome_word("abx"))
+print("'a' es un palíndromo su resultado es:", is_palindrome_word("a"))
+print("'Ababa' es palíndromo su resultado es:", is_palindrome_word("Ababa"))
+print("El número de palabras identificadas como palíndromos es:", count_palindrome_words(TEXT))
+print("El tamaño de la oración más larga con el filtro='a', es :", find_size_largest_sentence(TEXT, "melon"))
